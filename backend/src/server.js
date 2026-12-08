@@ -14,4 +14,3 @@ seed(db);
 createApp({ db, jwtSecret }).listen(PORT, () => {
   console.log(`API escuchando en http://localhost:${PORT}  (DB: ${DB_FILE})`);
 });
-// Test de CI
