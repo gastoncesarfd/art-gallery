@@ -3,10 +3,10 @@ name: Backend CI
 on:
   pull_request:
     branches: [master, development]
-    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+    paths: ['backend/**', '.github/workflows/backend-ci.yml', '.github/scripts/**']
   push:
     branches: [master, development]
-    paths: ['backend/**', '.github/workflows/backend-ci.yml']
+    paths: ['backend/**', '.github/workflows/backend-ci.yml', '.github/scripts/**']
 
 permissions:
   contents: read
@@ -37,19 +37,11 @@ jobs:
       - name: Run unit tests with coverage
         run: npm run test:coverage
 
-      - name: Coverage summary in the job
-        if: always()
-        run: |
-          echo "### Backend coverage" >> "$GITHUB_STEP_SUMMARY"
-          awk -F: '/^LF:/{lf+=$2} /^LH:/{lh+=$2} END{printf "Lines: %.2f%% (%d/%d)\n", (lf? lh*100/lf:0), lh, lf}' coverage/lcov.info >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Comment coverage on the PR
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: zgosalvez/github-actions-report-lcov@v4
-        with:
-          coverage-files: backend/coverage/lcov.info
-          minimum-coverage: 80
-          artifact-name: backend-coverage-report
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          working-directory: ./
-          update-comment: true
+      - name: Coverage report (job summary + PR comment)
+        if: always() && hashFiles('backend/coverage/lcov.info') != ''
+        run: >
+          node ../.github/scripts/coverage-comment.mjs
+          --format lcov --file coverage/lcov.info
+          --title "Backend coverage" --min 80
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
