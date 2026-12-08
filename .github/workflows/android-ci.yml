@@ -3,10 +3,10 @@ name: Android CI
 on:
   pull_request:
     branches: [master, development]
-    paths: ['android/**', '.github/workflows/android-ci.yml']
+    paths: ['android/**', '.github/workflows/android-ci.yml', '.github/scripts/**']
   push:
     branches: [master, development]
-    paths: ['android/**', '.github/workflows/android-ci.yml']
+    paths: ['android/**', '.github/workflows/android-ci.yml', '.github/scripts/**']
 
 permissions:
   contents: read
@@ -31,8 +31,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Unit tests + Kover coverage report (XML)
@@ -43,18 +41,17 @@ jobs:
 
       - name: Locate Kover XML
         id: kover
+        if: always()
         run: echo "xml=$(find app/build/reports/kover -name '*.xml' | head -n 1)" >> "$GITHUB_OUTPUT"
 
-      - name: Comment coverage on the PR
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: madrapps/jacoco-report@v1.7.1
-        with:
-          paths: android/${{ steps.kover.outputs.xml }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-          title: Android coverage (Kover)
-          min-coverage-overall: 60
-          min-coverage-changed-files: 60
-          update-comment: true
+      - name: Coverage report (job summary + PR comment)
+        if: always() && steps.kover.outputs.xml != ''
+        run: >
+          node ../.github/scripts/coverage-comment.mjs
+          --format jacoco --file ${{ steps.kover.outputs.xml }}
+          --title "Android coverage" --min 60
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload test reports
         if: always()
