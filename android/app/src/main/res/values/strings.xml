@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Galería de Arte</string>
+    <string name="login_title">Galería de Arte</string>
+    <string name="login_subtitle">Iniciá sesión para ver las obras</string>
+    <string name="login_username">Usuario</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_button">Ingresar</string>
+    <string name="login_error_empty">Completá usuario y contraseña.</string>
+    <string name="login_error_invalid">Usuario o contraseña incorrectos.</string>
+    <string name="login_error_network">No se pudo conectar con el servidor.</string>
+    <string name="login_error_unknown">Ocurrió un error inesperado.</string>
+    <string name="home_title">Obras clásicas</string>
+    <string name="home_logout">Cerrar sesión</string>
+    <string name="home_featured">Destacadas</string>
+    <string name="home_empty">No hay obras para mostrar.</string>
+    <string name="detail_title">Detalle de la obra</string>
+    <string name="detail_back">Volver</string>
+    <string name="detail_museum">Museo</string>
+    <string name="common_retry">Reintentar</string>
+    <string name="common_error_loading">No se pudo cargar. Verificá tu conexión.</string>
+</resources>

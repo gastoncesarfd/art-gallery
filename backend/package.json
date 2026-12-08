@@ -1,0 +1,20 @@
+{
+  "name": "art-gallery-backend",
+  "version": "1.0.0",
+  "description": "REST API de la galería de arte (login, listado paginado y detalle de obras)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-exclude=\"src/server.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/*.test.js\"",
+    "pretest:coverage": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
