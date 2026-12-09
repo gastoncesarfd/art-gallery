@@ -1,0 +1,23 @@
+meta {
+  name: Listado pagina 1 (default)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/artworks
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.page: eq 1
+  res.body.pageSize: eq 10
+  res.body.totalItems: eq 50
+  res.body.hasNext: eq true
+}

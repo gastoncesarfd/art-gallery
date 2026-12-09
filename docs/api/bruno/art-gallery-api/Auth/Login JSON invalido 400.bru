@@ -1,0 +1,24 @@
+meta {
+  name: Login JSON mal formado (400)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/auth/login
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:text {
+  { "username": "test", 
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_JSON
+}

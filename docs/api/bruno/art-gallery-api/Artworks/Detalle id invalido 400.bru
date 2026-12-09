@@ -1,0 +1,20 @@
+meta {
+  name: Detalle id abc (400)
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/artworks/abc
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_ID
+}

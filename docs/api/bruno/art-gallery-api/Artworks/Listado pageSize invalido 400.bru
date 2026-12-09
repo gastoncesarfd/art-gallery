@@ -1,0 +1,25 @@
+meta {
+  name: Listado pageSize 51 (400)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/artworks?page=1&pageSize=51
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 1
+  pageSize: 51
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_PAGINATION
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Login sin password (400)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "test"
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_REQUEST
+}

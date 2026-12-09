@@ -1,0 +1,24 @@
+meta {
+  name: Listado page 0 (400)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/artworks?page=0
+  body: none
+  auth: bearer
+}
+
+params:query {
+  page: 0
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq INVALID_PAGINATION
+}

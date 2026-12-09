@@ -1,0 +1,16 @@
+meta {
+  name: Detalle sin token (401)
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/v1/artworks/1
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+  res.body.error.code: eq UNAUTHORIZED
+}

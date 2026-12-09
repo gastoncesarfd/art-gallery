@@ -1,0 +1,20 @@
+meta {
+  name: Detalle id 9999 (404)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/v1/artworks/9999
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 404
+  res.body.error.code: eq NOT_FOUND
+}
